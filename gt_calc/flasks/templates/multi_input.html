@@ -1,0 +1,153 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Multi Item Growtopia Calculator</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width:1000px; margin:2rem auto; padding:1rem;}
+        h1 { margin-bottom:1rem; }
+        .item-card {
+            border:1px solid #ccc; padding:1rem; border-radius:8px;
+            margin-bottom:1rem; background:#fafafa;
+        }
+        .item-header {
+            display:flex; justify-content:space-between; align-items:center;
+        }
+        label { display:block; margin-top:0.5rem; }
+        input, select, textarea {
+            width:100%; padding:0.5rem; margin-top:0.2rem;
+            box-sizing:border-box;
+        }
+        button { padding:0.5rem 1rem; margin-top:1rem; cursor:pointer; }
+        .btn-small { padding:0.3rem 0.6rem; font-size:0.9rem; }
+        #addBtn { background:#28a745; color:white; border:none; border-radius:5px; }
+        .removeBtn { background:#dc3545; color:white; border:none; border-radius:5px; }
+        #submitBtn { background:#007bff; color:white; border:none; border-radius:5px; }
+    </style>
+</head>
+
+<body>
+
+<h1>Input Multi Item Growtopia</h1>
+<p>Tambahkan item sebanyak yang kamu butuhkan, lalu klik <b>Hitung Semua</b>.</p>
+
+<form action="{{ url_for('multi_items') }}" method="post" id="multiForm">
+    <input type="hidden" name="count" id="itemCount" value="1">
+
+    <div id="itemsContainer">
+
+        <!-- ITEM 0 DEFAULT -->
+        <div class="item-card" id="item_0_card">
+            <div class="item-header">
+                <h3>Item #1</h3>
+                <button type="button" class="removeBtn" onclick="removeItem(0)" style="display:none;">Hapus</button>
+            </div>
+
+            <label>Nama Item
+                <input type="text" name="item_0_name" value="Chandelier">
+            </label>
+
+            <label>Tree Rarity
+                <input type="number" name="item_0_tree_rarity" value="86" min="1">
+            </label>
+
+            <label>Max Blocks per Fruit
+                <select name="item_0_max_blocks">
+                    <option value="1">1</option>
+                    <option value="2" selected>2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+            </label>
+
+            <label>Jumlah Pohon
+                <input type="number" name="item_0_jumlah_pohon" value="1000" min="0">
+            </label>
+
+            <label>Harga Seed (opsional)
+                <input type="number" name="item_0_price_seed" step="0.01" value="0">
+            </label>
+
+            <label>Kategori (opsional)
+                <input type="text" name="item_0_category" placeholder="contoh: farmable, rare tree, expensive">
+            </label>
+
+            <label>Catatan
+                <textarea name="item_0_note" rows="2"></textarea>
+            </label>
+        </div>
+
+    </div>
+
+    <button type="button" id="addBtn" onclick="addItem()">+ Tambah Item</button>
+    <br>
+    <button type="submit" id="submitBtn">Hitung Semua</button>
+</form>
+
+<!-- ============ JAVASCRIPT ================ -->
+<script>
+    let itemIndex = 1;
+
+    function addItem() {
+        const container = document.getElementById('itemsContainer');
+
+        const card = document.createElement("div");
+        card.className = "item-card";
+        card.id = `item_${itemIndex}_card`;
+
+        card.innerHTML = `
+            <div class="item-header">
+                <h3>Item #${itemIndex + 1}</h3>
+                <button type="button" class="removeBtn btn-small" onclick="removeItem(${itemIndex})">Hapus</button>
+            </div>
+
+            <label>Nama Item
+                <input type="text" name="item_${itemIndex}_name" value="">
+            </label>
+
+            <label>Tree Rarity
+                <input type="number" name="item_${itemIndex}_tree_rarity" value="1" min="1">
+            </label>
+
+            <label>Max Blocks per Fruit
+                <select name="item_${itemIndex}_max_blocks">
+                    <option value="1">1</option>
+                    <option value="2" selected>2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                </select>
+            </label>
+
+            <label>Jumlah Pohon
+                <input type="number" name="item_${itemIndex}_jumlah_pohon" value="0" min="0">
+            </label>
+
+            <label>Harga Seed (opsional)
+                <input type="number" name="item_${itemIndex}_price_seed" step="0.01" value="0">
+            </label>
+
+            <label>Kategori (opsional)
+                <input type="text" name="item_${itemIndex}_category">
+            </label>
+
+            <label>Catatan
+                <textarea name="item_${itemIndex}_note" rows="2"></textarea>
+            </label>
+        `;
+
+        container.appendChild(card);
+
+        itemIndex++;
+        document.getElementById("itemCount").value = itemIndex;
+    }
+
+    function removeItem(index) {
+        const element = document.getElementById(`item_${index}_card`);
+        if (element) {
+            element.remove();
+        }
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!-- templates/result.html -->
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Hasil - {{ data.item_name }}</title>
+    <style>
+      body { font-family: Arial, sans-serif; max-width:900px; margin:2rem auto; padding:1rem;}
+      table {width:100%;border-collapse:collapse}
+      th, td {text-align:left;padding:.6rem;border-bottom:1px solid #eee}
+      .primary {background:#f7f7f7}
+      a.button{display:inline-block;margin-top:1rem;padding:.6rem .9rem;border:1px solid #ccc;border-radius:6px;text-decoration:none}
+    </style>
+  </head>
+  <body>
+    <h1>Hasil Farming — {{ data.item_name }} ({{ data.jumlah_pohon }} pohon)</h1>
+    <table>
+      <tr><th>Tree Rarity</th><td>{{ data.tree_rarity }}</td></tr>
+      <tr><th>Max Blocks / Fruit</th><td>{{ data.max_blocks_per_fruit }}</td></tr>
+      <tr class="primary"><th>1. Blok (Yielded)</th><td>{{ "{:,}".format(data.blok_yielded) }} blok</td></tr>
+      <tr><th>2. Total Smashed Blocks</th><td>{{ "{:,}".format(data.total_smash_efektif) }} blok</td></tr>
+      <tr><th>3. Benih dari panen</th><td>{{ "{:,}".format(data.seeds_fallen) }} benih</td></tr>
+      <tr><th>4. Benih dari smash</th><td>{{ "{:,}".format(data.seeds_from_smash) }} benih</td></tr>
+      <tr><th>5. Total benih kembali</th><td>{{ "{:,}".format(data.total_seeds_return) }} benih</td></tr>
+      <tr><th>6. Return rate</th><td>{{ "%.2f"|format(data.seed_return_rate) }} %</td></tr>
+      <tr><th>7. Gem-giving blocks</th><td>{{ "{:,}".format(data.gem_blocks) }} blok</td></tr>
+      <tr><th>8. Avg gems / block</th><td>{{ "%.4f"|format(data.avg_gems_per_block) }} gems</td></tr>
+      <tr><th>9. Harvest gems (dari pohon)</th><td>{{ "{:,}".format(data.harvest_gems) }} gems</td></tr>
+      <tr class="primary"><th>10. Total gems</th><td>{{ "{:,}".format(data.total_gems_didapat) }} gems</td></tr>
+      <tr><th>11. Waktu tumbuh</th><td>{{ data.grow_time_readable }}</td></tr>
+    </table>
+
+    <a class="button" href="{{ url_for('index') }}">Kembali</a>
+  </body>
+</html>

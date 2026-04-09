@@ -1,0 +1,6 @@
+# growcalc_core/constants.py
+RATIO_DROP_BLOCK = 1/12
+VALID_MAX_BLOCKS = (1,2,3,4)
+KOEFISIEN_YIELD = {1: 1, 2: 3, 3: 6, 4: 10}
+GEM_BLOCK_RATIO = 2/3
+BLOCK_SEED_DIVISOR = 4

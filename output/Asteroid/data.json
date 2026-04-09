@@ -1,0 +1,30 @@
+{
+    "name": "Asteroid",
+    "rarity": "54",
+    "description": "To celebrate the robot that landed on a comet, splice together some comet stuff to make an asteroid that YOU can land on!",
+    "properties": {
+        "Type": "Foreground Block - Foreground",
+        "Chi": "Wind",
+        "Texture Type": "Single",
+        "Collision Type": "Full Collision",
+        "Seed Color": "#C2CDB8 #7C9368",
+        "Grow Time": 159084,
+        "Default Gems Drop": "0 - 14",
+        "hardness_normal": 4,
+        "hardness_pickaxe": 3
+    },
+    "splicing": [
+        "Starseed",
+        "Seagull"
+    ],
+    "possibilities": [
+        {
+            "item_name": "Spaceman Pants",
+            "max_drop": 4
+        },
+        {
+            "item_name": "Steam Gear",
+            "max_drop": 4
+        }
+    ]
+}

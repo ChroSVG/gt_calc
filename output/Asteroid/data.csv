@@ -1,0 +1,2 @@
+name,rarity,description,Type,Chi,Texture Type,Collision Type,Seed Color,Grow Time,Default Gems Drop,hardness_normal,hardness_pickaxe,splicing,possibilities
+Asteroid,54,"To celebrate the robot that landed on a comet, splice together some comet stuff to make an asteroid that YOU can land on!",Foreground Block - Foreground,Wind,Single,Full Collision,#C2CDB8 #7C9368,159084,0 - 14,4,3,Starseed+Seagull,"Spaceman Pants:4, Steam Gear:4"

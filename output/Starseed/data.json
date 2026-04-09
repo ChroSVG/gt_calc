@@ -1,0 +1,115 @@
+{
+    "name": "Comet Dust",
+    "rarity": "10",
+    "description": "This is the sparkly dust from a passing comet. It seems to whirl around like a tiny galaxy. Perhaps if you collected enough of it, it would merge into a solid mass!",
+    "properties": {
+        "Type": "Consumable",
+        "Chi": "Wind",
+        "Texture Type": "Single",
+        "Collision Type": "Full Collision",
+        "Seed Color": "#AAFC96 #5BEE38",
+        "Grow Time": 1300,
+        "Default Gems Drop": "0 - 2",
+        "hardness_normal": 6,
+        "hardness_pickaxe": 5
+    },
+    "splicing": [],
+    "possibilities": [
+        {
+            "item_name": "Alien Block",
+            "max_drop": 8
+        },
+        {
+            "item_name": "Asteroid",
+            "max_drop": 4
+        },
+        {
+            "item_name": "Comet Pants",
+            "max_drop": 4
+        },
+        {
+            "item_name": "Comet Shirt",
+            "max_drop": 4
+        },
+        {
+            "item_name": "Cosmic Hair",
+            "max_drop": 4
+        },
+        {
+            "item_name": "Cosmic Lenses",
+            "max_drop": 4
+        },
+        {
+            "item_name": "Cosmic Mustache",
+            "max_drop": 4
+        },
+        {
+            "item_name": "Cosmic Rain",
+            "max_drop": 4
+        },
+        {
+            "item_name": "Cosmic Skirt",
+            "max_drop": 4
+        },
+        {
+            "item_name": "Helmet Of Darkness",
+            "max_drop": 4
+        },
+        {
+            "item_name": "Hover Platform",
+            "max_drop": 4
+        },
+        {
+            "item_name": "Infected Block",
+            "max_drop": 4
+        },
+        {
+            "item_name": "Ion Conduit",
+            "max_drop": 8
+        },
+        {
+            "item_name": "One-Way Block",
+            "max_drop": 4
+        },
+        {
+            "item_name": "Rocket Pack",
+            "max_drop": 4
+        },
+        {
+            "item_name": "Shifting Scroll",
+            "max_drop": 4
+        },
+        {
+            "item_name": "Space Command Seat",
+            "max_drop": 4
+        },
+        {
+            "item_name": "Spaceman Suit",
+            "max_drop": 4
+        },
+        {
+            "item_name": "Spaceman Pants",
+            "max_drop": 4
+        },
+        {
+            "item_name": "Star Night Hoodie",
+            "max_drop": 4
+        },
+        {
+            "item_name": "Transmatter Field",
+            "max_drop": 4
+        },
+        {
+            "item_name": "Unearthly Chemical",
+            "max_drop": 4
+        },
+        {
+            "item_name": "Velour Space Uniform",
+            "max_drop": 4
+        },
+        {
+            "item_name": "Xenoid Block",
+            "max_drop": 8
+        }
+    ]
+}

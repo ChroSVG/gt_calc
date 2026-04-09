@@ -1,0 +1,24 @@
+from calc import GrowtopiaFarmCalculator
+
+
+if __name__ == "__main__":
+    # --- PENGGUNAAN KALKULATOR ---
+
+    # Item 1: CHANDELIER (Rarity 86, Max Blocks per Fruit 2)
+    # Kita akan menghitung hasil dari 1000 pohon
+    item ={
+        "name": "Chandelier",
+        "tree_rarity": 86,
+        "max_blocks_per_fruit": 2,
+        "jumlah_pohon": 2645,
+    }
+    chandy_calc = GrowtopiaFarmCalculator(item_name=item["name"], tree_rarity=item["tree_rarity"], max_blocks_per_fruit=item["max_blocks_per_fruit"])
+    laporan_chandy = chandy_calc.hasilkan_laporan(jumlah_pohon=item["jumlah_pohon"])
+
+    print("="*60)
+    print(f"             Laporan Farming CHANDELIER ({item['jumlah_pohon']} Pohon)")
+    print("="*60)
+    for key, value in laporan_chandy.items():
+        print(f"{key:<50} : {value}")
+
+    print("\n" + "="*60)
